@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="hi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Book Appointment</title>
+  <style>
+    body { font-family: Arial, Helvetica, sans-serif; padding:30px; background:#fff; }
+    .container { max-width:520px; margin:0 auto; }
+    h1 { color:#222; }
+    form { background:#f9f9f9; padding:16px; border-radius:8px; box-shadow:0 1px 4px rgba(0,0,0,0.06); }
+    label { display:block; margin-top:8px; font-size:14px; }
+    input, textarea, select { width:100%; padding:8px; margin-top:6px; border-radius:6px; border:1px solid #ddd; box-sizing:border-box; }
+    button { margin-top:12px; padding:10px 16px; background:#28a745; color:#fff; border:none; border-radius:6px; cursor:pointer; font-weight:600; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Book Appointment with Doctor</h1>
+
+    <form id="appointmentForm" onsubmit="submitForm(event)">
+      <label>Full Name</label>
+      <input type="text" name="name" required>
+
+      <label>Phone / Mobile</label>
+      <input type="tel" name="phone" required>
+
+      <label>Preferred Date</label>
+      <input type="date" name="date" required>
+
+      <label>Preferred Time</label>
+      <input type="time" name="time">
+
+      <label>Note (optional)</label>
+      <textarea name="note" rows="3"></textarea>
+
+      <button type="submit">Confirm Appointment</button>
+    </form>
+
+    <p id="msg" style="display:none; margin-top:12px; color:green;"></p>
+  </div>
+
+  <script>
+    function submitForm(e) {
+      e.preventDefault();
+      // यहाँ आप फ़ॉर्म डेटा भेज सकते हैं (server को POST)
+      // अभी बस यूजर को confirmation दिखा रहे हैं
+      document.getElementById('msg').style.display = 'block';
+      document.getElementById('msg').textContent = 'Appointment request submitted. We will contact you soon.';
+      
+      document.getElementById('appointmentForm').reset();
+    }
+  </script>
+</body>
+</html>
